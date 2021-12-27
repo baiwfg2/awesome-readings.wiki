@@ -1,0 +1,1 @@
+test whether wiki suits for recording
