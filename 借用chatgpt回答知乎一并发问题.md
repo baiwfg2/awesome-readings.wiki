@@ -4,18 +4,17 @@ Q:one writer, multiple reader , operate on a single int, do we need to use locki
 
 A:
 
-```
-Yes, it is generally necessary to use locking to protect a shared integer variable that is accessed by multiple readers and writers. Without proper
- 
-synchronization, concurrent accesses to the shared variable can result in race conditions, where the final value of the variable depends on the order in
+
+> Yes, it is generally necessary to use locking to protect a shared integer variable that is accessed by multiple readers and writers. Without proper
+ synchronization, concurrent accesses to the shared variable can result in race conditions, where the final value of the variable depends on the order in
  which the accesses occur. This can lead to unpredictable behavior and bugs in the program.
 
-There are several different types of locks that can be used to protect shared variables in a multithreaded program, including mutexes, reader-writer locks, and atomic operations. The choice of locking mechanism depends on the specific requirements of the program and the characteristics of the shared variable access pattern.
+> There are several different types of locks that can be used to protect shared variables in a multithreaded program, including mutexes, reader-writer locks, and atomic operations. The choice of locking mechanism depends on the specific requirements of the program and the characteristics of the shared variable access pattern.
 
-In the case of a single writer and multiple readers operating on a shared integer variable, a reader-writer lock could be a suitable choice. A reader-writer lock allows multiple readers to access the shared variable concurrently, while ensuring that only one writer can modify the variable at a time. This can improve the performance of the program by reducing contention for the lock between readers and writers.
+> In the case of a single writer and multiple readers operating on a shared integer variable, a reader-writer lock could be a suitable choice. A reader-writer lock allows multiple readers to access the shared variable concurrently, while ensuring that only one writer can modify the variable at a time. This can improve the performance of the program by reducing contention for the lock between readers and writers.
 
-Alternatively, atomic operations can be used to protect the shared variable, which eliminates the need for a lock altogether. Atomic operations guarantee that a read or write operation on the variable is performed atomically, which means that it cannot be interrupted or interleaved with another concurrent operation. This can provide a high degree of concurrency and performance in some cases, but requires careful attention to detail to avoid subtle bugs and race conditions.
-```
+> Alternatively, atomic operations can be used to protect the shared variable, which eliminates the need for a lock altogether. Atomic operations guarantee that a read or write operation on the variable is performed atomically, which means that it cannot be interrupted or interleaved with another concurrent operation. This can provide a high degree of concurrency and performance in some cases, but requires careful attention to detail to avoid subtle bugs and race conditions.
+
 
 
 In the case of a single writer and multiple readers, why must use lock ? May reader see half-finished data ?
