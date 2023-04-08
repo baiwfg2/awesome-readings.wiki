@@ -5,7 +5,10 @@ Q:one writer, multiple reader , operate on a single int, do we need to use locki
 A:
 
 ```
-Yes, it is generally necessary to use locking to protect a shared integer variable that is accessed by multiple readers and writers. Without proper synchronization, concurrent accesses to the shared variable can result in race conditions, where the final value of the variable depends on the order in which the accesses occur. This can lead to unpredictable behavior and bugs in the program.
+Yes, it is generally necessary to use locking to protect a shared integer variable that is accessed by multiple readers and writers. Without proper
+ 
+synchronization, concurrent accesses to the shared variable can result in race conditions, where the final value of the variable depends on the order in
+ which the accesses occur. This can lead to unpredictable behavior and bugs in the program.
 
 There are several different types of locks that can be used to protect shared variables in a multithreaded program, including mutexes, reader-writer locks, and atomic operations. The choice of locking mechanism depends on the specific requirements of the program and the characteristics of the shared variable access pattern.
 
