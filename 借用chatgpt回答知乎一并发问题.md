@@ -1,3 +1,5 @@
+https://www.zhihu.com/question/31325454
+
 现摘录如下(灰底文字是问题）：
 
 `Q:one writer, multiple reader , operate on a single int, do we need to use locking to protect int variable ?`
@@ -83,8 +85,8 @@ Therefore, while using volatile may help to prevent some kinds of optimization t
 
 
 `In above situation, define var as volatile int, and allow readers see old value, is lock still needed ?`
+`If reader see corrupted value, how does that happend to a single int assignment in Intel cpu ? `
 
-If reader see corrupted value, how does that happend to a single int assignment in Intel cpu ? 
 Even if you declare the variable var as volatile int and allow the reader threads to see old values of var, it is still necessary to use a locking mechanism to ensure that the writer thread and reader threads access var in a thread-safe manner.
 
 The volatile qualifier only ensures that reads and writes to the variable var are not optimized away by the compiler. It does not provide any guarantees about the order of reads and writes, or ensure that concurrent accesses to var are properly synchronized. Therefore, without proper synchronization, the reader threads may still see corrupted or inconsistent values of var.
